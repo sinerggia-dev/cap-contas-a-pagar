@@ -365,20 +365,20 @@
 "values": [
 [
 16,
-"24/03/2026 19:46",
-"24/03/2026 19:47",
+"",
+"",
 "Ivanilda Hozana",
 "Envio de Boleto",
-"30/11/2026",
-"",
+46356,
+46356,
 "IPTU Casa Gravatá - Parcela 8",
 "IPTU",
 "A Vencer",
 "81640000001 3 24051715202 3 61130000000 1 00009988603 8",
-"124,05",
+124.05,
 "",
 "https://sinerggiacombr.sharepoint.com/sites/SinergiaFinanceiro/Documentos%20Compartilhados/Aplicativos/Microsoft%20Forms/Envio%20de%20Boletos%20e%20Comprovantes/Pergunta/BOLETO%20-%20IPTU%20RESULT%20VISION%20CASA%20GRAVAT%C3%81_Part_Natanael%20Silva%207.pdf",
-"",
+"https://sinerggiacombr.sharepoint.com/sites/ProjetosPowerBi/Shared%20Documents/Gest%C3%A3o%20Financeira%20Claude/Anexos/comprovante-16-1796050565846.jpeg",
 "",
 "Cadastro: 31933 - Inscrição Municipal: 01.05.164.04.0704.001 - Nosso Número (Núm. Dam): 24/000000009988596-6"
 ]
@@ -754,7 +754,7 @@
 "Natanael Silva",
 "Envio de Boleto",
 46356,
-"",
+46356,
 "Terreno Natanael",
 "Financiamento",
 "A Vencer",
@@ -762,7 +762,7 @@
 574.79,
 "",
 "https://sinerggiacombr.sharepoint.com/sites/SinergiaFinanceiro/Documentos%20Compartilhados/Aplicativos/Microsoft%20Forms/Envio%20de%20Boletos%20e%20Comprovantes/Pergunta/20.11.2026%20-%20P%C3%A1ginas%20De%20Boletos%202026%20-%20NATANA_Natanael%20Silva.pdf",
-"",
+"https://sinerggiacombr.sharepoint.com/sites/ProjetosPowerBi/Shared%20Documents/Gest%C3%A3o%20Financeira%20Claude/Anexos/comprovante-34-1796050924132.jpeg",
 "",
 ""
 ]
@@ -898,7 +898,7 @@
 "Ivanilda Hozana",
 "Envio de Boleto",
 46356,
-"",
+46356,
 "Terreno Ivanilda",
 "Financiamento",
 "A Vencer",
@@ -906,7 +906,7 @@
 574.79,
 "",
 "https://sinerggiacombr.sharepoint.com/sites/SinergiaFinanceiro/Documentos%20Compartilhados/Aplicativos/Microsoft%20Forms/Envio%20de%20Boletos%20e%20Comprovantes/Pergunta/20.11.2026%20-%20Terreno%20Bezerros%20IvanildaP%C3%A1ginas_Natanael%20Silva.pdf",
-"",
+"https://sinerggiacombr.sharepoint.com/sites/ProjetosPowerBi/Shared%20Documents/Gest%C3%A3o%20Financeira%20Claude/Anexos/comprovante-40-1796050430838.jpeg",
 "",
 ""
 ]
@@ -1810,7 +1810,7 @@
 "Ivanilda Hozana",
 "Envio de Boleto",
 46357,
-"",
+46356,
 "Cartão Ivanilda - Xp",
 "Cartão de Crédito",
 "A Vencer",
@@ -1818,7 +1818,7 @@
 3000,
 "",
 "",
-"",
+"https://sinerggiacombr.sharepoint.com/sites/ProjetosPowerBi/Shared%20Documents/Gest%C3%A3o%20Financeira%20Claude/Anexos/comprovante-84-1796051178780.jpeg",
 "",
 "Lançamento Projetado - Dezembro"
 ]
@@ -2842,7 +2842,7 @@
 "Ivanilda Hozana",
 "Envio de Boleto",
 46354,
-"",
+46356,
 "Soluções - Cartão Parcelado Bradesco - 05.505.693/0001-98",
 "Cartão de Crédito",
 "A Vencer",
@@ -2850,7 +2850,7 @@
 587.08,
 "",
 "",
-"",
+"https://sinerggiacombr.sharepoint.com/sites/ProjetosPowerBi/Shared%20Documents/Gest%C3%A3o%20Financeira%20Claude/Anexos/comprovante-127-1796050711800.pdf",
 "",
 ""
 ]
@@ -10378,7 +10378,7 @@
 "Natanael Silva",
 "Envio de Boleto",
 46351,
-"",
+46351,
 "Cartão Hiper 2242",
 "Cartão de Crédito",
 "A Vencer",
