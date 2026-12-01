@@ -6448,6 +6448,27 @@ async function buscarSenhasPdf(nome, desc){
     return o.senha && semParcela(o.desc) === semParcela(desc) && (!o.nome || chaveTexto(o.nome) === chaveTexto(nome));
   }).map(function(o){ return o.senha; }).filter(function(v, i, a){ return a.indexOf(v) === i; });
 }
+/* Senha so com numeros (parte do CPF) gravada antes do ajuste do apostrofo perdeu
+   o zero da frente na planilha ("0459" virou "459"). Nao da para saber quantos
+   zeros eram: mostra as formas com zero (4, 5 e 6 digitos) antes da gravada. */
+function formasSenhaPdf(v){
+  v = String(v || '').trim().replace(/^'/, '');
+  // Ja comeca com zero (gravada como texto) ou nao e so numero: esta certa.
+  if (!/^[1-9]\d*$/.test(v) || v.length >= 6) return { senhas: [v], semZero: false };
+  var formas = [4, 5, 6].filter(function(n){ return n > v.length; }).map(function(n){ return ('000000' + v).slice(-n); });
+  return { senhas: formas.concat([v]), semZero: true };
+}
+function htmlSenhasPdf(senhas){
+  var semZero = false, lista = [];
+  senhas.forEach(function(v){
+    var f = formasSenhaPdf(v);
+    semZero = semZero || f.semZero;
+    f.senhas.forEach(function(x){ if (lista.indexOf(x) === -1) lista.push(x); });
+  });
+  return (semZero ? '<div class="sub" style="margin:0 0 6px;">A planilha guardou a senha sem o zero da frente. Tente na ordem abaixo — a primeira costuma ser a certa.</div>' : '') +
+    lista.map(function(v){ return '<div class="linha"><code>' + escHtml(v) + '</code><button type="button" class="ebtn" data-copiar-senha="' + escHtml(v) + '" style="flex:none;">Copiar</button></div>'; }).join('') +
+    (semZero ? '<div class="sub" style="margin:10px 0 0;">Para corrigir de vez: Ações → Boletos por e-mail → Editar esta conta → digite a senha com o zero → Salvar.</div>' : '');
+}
 /* Janela com a senha do PDF (aberta pelo olho da tabela/lista). */
 function caixaSenhaPdf(r){
   var antiga = document.getElementById('senhaPdfBox');
@@ -6472,8 +6493,8 @@ function caixaSenhaPdf(r){
   });
   var corpo = box.querySelector('.corpo');
   buscarSenhasPdf(r.nome, r.desc).then(function(senhas){
-    corpo.innerHTML = senhas.length
-      ? senhas.map(function(v){ return '<div class="linha"><code>' + escHtml(v) + '</code><button type="button" class="ebtn" data-copiar-senha="' + escHtml(v) + '" style="flex:none;">Copiar</button></div>'; }).join('')
+ corpo.innerHTML = senhas.length
+      ? htmlSenhasPdf(senhas)
       : 'Nenhuma senha cadastrada para esta conta em Ações → Boletos por e-mail. Se o PDF abre sem senha, não precisa.';
   }, function(e){
     corpo.textContent = 'Não consegui ler o cadastro: ' + (e && e.message ? e.message : e);
@@ -6506,7 +6527,9 @@ async function mostrarSenhaPdf(){
       caixa.textContent = 'Nenhuma senha cadastrada para "' + desc + '" em Ações → Boletos por e-mail.';
       return;
     }
-    caixa.innerHTML = '<span>Senha do PDF:</span>' + senhas.map(function(v){
+    var todas = [];
+    senhas.forEach(function(v){ formasSenhaPdf(v).senhas.forEach(function(x){ if (todas.indexOf(x) === -1) todas.push(x); }); });
+    caixa.innerHTML = '<span>Senha do PDF' + (todas.length > 1 ? ' (tente na ordem)' : '') + ':</span>' + todas.map(function(v){
       return '<code>' + escHtml(v) + '</code><button type="button" class="anexo-acao" data-copiar-senha="' + escHtml(v) + '" style="margin-left:0">Copiar</button>';
     }).join('');
   } catch (e) {
