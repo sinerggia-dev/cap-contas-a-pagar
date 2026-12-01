@@ -229,12 +229,12 @@ def texto_pdf(conteudo, senhas):
 
 
 def pdf_sem_senha(conteudo, senhas):
-    """Copia do PDF sem a senha, para o anexo do CAP abrir direto. Se nao der
-    (PDF sem senha ou erro ao regravar), devolve o original."""
+    """Copia do PDF sem a senha, para o anexo do CAP abrir direto. Devolve
+    (conteudo, tirou_senha). Se nao der (PDF sem senha ou erro), o original."""
     try:
         leitor = PdfReader(io.BytesIO(conteudo))
         if not leitor.is_encrypted:
-            return conteudo
+            return conteudo, False
         for s in [""] + senhas:
             try:
                 if leitor.decrypt(s):
@@ -242,16 +242,16 @@ def pdf_sem_senha(conteudo, senhas):
             except Exception:
                 continue
         else:
-            return conteudo
+            return conteudo, False
         escritor = PdfWriter()
         for pagina in leitor.pages:
             escritor.add_page(pagina)
         saida = io.BytesIO()
         escritor.write(saida)
-        return saida.getvalue()
+        return saida.getvalue(), True
     except Exception as exc:
         print(f"  (nao consegui tirar a senha do PDF: {exc})")
-        return conteudo
+        return conteudo, False
 
 
 RE_CONSUMO = re.compile(  # conta de consumo / arrecadação: 4 blocos de 11 + DV, começa com 8
@@ -467,8 +467,9 @@ def enviar_resumo(headers, linhas):
 
 # ---------------------------------------------------------------- planilha
 
-def subir_boleto(headers, conteudo, desc, venc):
-    nome = f"boleto-email-{chave_desc(desc).replace(' ', '-')}-{venc.strftime('%Y-%m')}.pdf"
+def subir_boleto(headers, conteudo, desc, venc, sem_senha=False):
+    # "-sem-senha": PDF que veio protegido e foi salvo aberto (o app nao mostra o olho da senha).
+    nome = f"boleto-email-{chave_desc(desc).replace(' ', '-')}-{venc.strftime('%Y-%m')}{'-sem-senha' if sem_senha else ''}.pdf"
     nome = re.sub(r"[^a-z0-9.\-]", "", nome)
     caminho = requests.utils.quote(f"{ANEXOS_PATH}/{nome}")
     resp = requests.put(f"{GRAPH}/drives/{DRIVE_ID}/root:/{caminho}:/content",
@@ -632,6 +633,7 @@ def main():
     erros = {}   # conta -> motivo, para marcar o lançamento previsto como "erro no boleto"
 
     for msg, nome_pdf, conteudo, corpo in emails_com_boleto(headers, regras):
+        sem_senha = False
         recebido = msg["receivedDateTime"][:10]
         de = msg.get("_remetente_original") or remetente_de(msg)
         assunto = sem_acento(msg.get("subject"))
@@ -648,7 +650,7 @@ def main():
                     erros[chave_conta(candidatas[0]["nome"], candidatas[0]["desc"])] = str(exc)
                 continue
             # O anexo vai para o CAP ja sem a senha (abre direto no app).
-            conteudo = pdf_sem_senha(conteudo, senhas)
+            conteudo, sem_senha = pdf_sem_senha(conteudo, senhas)
             # O corpo ajuda quando o PDF nao traz algum dado (ou vice-versa).
             texto = texto + "\n" + corpo
         else:
@@ -735,7 +737,7 @@ def main():
                 acao = f"📎 Boleto/código conferido (já pago): {desc_final} · {regra['nome']} · {venc:%m/%Y}"
                 if not SIMULAR:
                     if sem_anexo:
-                        v[13] = subir_boleto(headers, conteudo, desc_final, venc)
+                        v[13] = subir_boleto(headers, conteudo, desc_final, venc, sem_senha)
                     v[10] = linha_digitavel(barra) if barra else v[10]
                     gravar_linha(headers, linha["index"], v)
                     linha["values"] = v
@@ -765,7 +767,7 @@ def main():
                         f" ({', '.join(mudou)})")
                 if not SIMULAR:
                     if sem_anexo:
-                        v[13] = subir_boleto(headers, conteudo, desc_final, venc)
+                        v[13] = subir_boleto(headers, conteudo, desc_final, venc, sem_senha)
                     v[5], v[11] = data_para_serial(venc), valor
                     v[10] = linha_digitavel(barra) if barra else v[10]
                     if not v[16] or MARCA_AGUARDANDO in str(v[16]) or MARCA_ERRO in str(v[16]):
@@ -780,7 +782,7 @@ def main():
             acao = (f"✚ Criado: {desc_final} · {regra['nome']} · vence {venc:%d/%m/%Y} · {brl(valor)}"
                     + (" · já pago" if quitada else ""))
             if not SIMULAR:
-                url_boleto = subir_boleto(headers, conteudo, desc_final, venc) if conteudo else ""
+                url_boleto = subir_boleto(headers, conteudo, desc_final, venc, sem_senha) if conteudo else ""
                 novo_id = max([int(float(l["values"][0])) for l in lancamentos
                                if str(l["values"][0]).replace(".", "", 1).isdigit()] or [0]) + 1
                 v = [novo_id, "", "", regra["nome"], "Envio de Boleto", data_para_serial(venc),

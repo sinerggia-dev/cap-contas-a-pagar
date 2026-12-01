@@ -3398,6 +3398,7 @@ async function carregarDados(){
   try {
     ultimoBruto = null;
     var pSenha = carregarSenhaConfig();   // em paralelo, nao segura a tela
+    precarregarSenhasPdf();               // em paralelo: decide onde vai o olho da senha
     DATA = await carregarDadosAoVivo();
     if (ultimoBruto) salvarCacheLista(ultimoBruto);
     pSenha.catch(function(){});
@@ -4372,7 +4373,7 @@ function renderKpis(rows){
 }
 
 function botaoOlhoSenha(r){
-  if (!r.anexo) return '';
+  if (typeof temSenhaPdf !== 'function' || !temSenhaPdf(r)) return '';
   return '<button type="button" class="row-olho" data-senha-pdf="' + r.id + '|' + r._rowIndex + '" title="Ver a senha do PDF" aria-label="Ver a senha do PDF">' +
     '<svg viewBox="0 0 24 24" fill="none"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/></svg></button>';
 }
@@ -6443,31 +6444,42 @@ async function buscarSenhasPdf(nome, desc){
     var alvo = await obterArquivoAlvo(token, DRIVE_ID, ITEM_ID);
     IMP_DADOS = await lerImportacao(token, alvo);
   }
+  return regrasSenhaPdf(nome, desc).map(senhaPdfCerta).filter(function(v, i, a){ return v && a.indexOf(v) === i; });
+}
+/* Senha so com numeros (parte do CPF) gravada antes do ajuste do apostrofo: o
+   Excel guardou como NUMERO e apagou o zero da frente ("045993" virou 45993).
+   A senha gravada como numero volta com o zero; a gravada como texto fica igual. */
+function senhaPdfCerta(o){
+  var v = String(o.senha || '').trim().replace(/^'/, '').replace(/\.0$/, '');
+  return o.senhaNumero && /^[1-9]\d*$/.test(v) && v.length < 11 ? '0' + v : v;
+}
+function htmlSenhasPdf(senhas){
+  return senhas.map(function(v){ return '<div class="linha"><code>' + escHtml(v) + '</code><button type="button" class="ebtn" data-copiar-senha="' + escHtml(v) + '" style="flex:none;">Copiar</button></div>'; }).join('');
+}
+/* O olho so aparece no boleto que tem senha cadastrada (Boletos por e-mail) e que
+   nao foi salvo pelo robo ja sem senha (arquivo "...-sem-senha.pdf"). */
+var SENHAS_PDF_CARREGADAS = false;
+function precarregarSenhasPdf(){
+  if (SENHAS_PDF_CARREGADAS) return;
+  (async function(){
+    try {
+      var token = await getToken();
+      var alvo = await obterArquivoAlvo(token, DRIVE_ID, ITEM_ID);
+      IMP_DADOS = await lerImportacao(token, alvo);
+      SENHAS_PDF_CARREGADAS = true;
+      render();
+    } catch (e) {}
+  })();
+}
+function regrasSenhaPdf(nome, desc){
   var semParcela = function(t){ return chaveTexto(String(t || '').replace(/\s*-\s*Parcela\s+\d+(\/\d+)?\s*$/i, '')); };
   return IMP_DADOS.filter(function(o){
     return o.senha && semParcela(o.desc) === semParcela(desc) && (!o.nome || chaveTexto(o.nome) === chaveTexto(nome));
-  }).map(function(o){ return o.senha; }).filter(function(v, i, a){ return a.indexOf(v) === i; });
-}
-/* Senha so com numeros (parte do CPF) gravada antes do ajuste do apostrofo perdeu
-   o zero da frente na planilha ("0459" virou "459"). Nao da para saber quantos
-   zeros eram: mostra as formas com zero (4, 5 e 6 digitos) antes da gravada. */
-function formasSenhaPdf(v){
-  v = String(v || '').trim().replace(/^'/, '');
-  // Ja comeca com zero (gravada como texto) ou nao e so numero: esta certa.
-  if (!/^[1-9]\d*$/.test(v) || v.length >= 6) return { senhas: [v], semZero: false };
-  var formas = [4, 5, 6].filter(function(n){ return n > v.length; }).map(function(n){ return ('000000' + v).slice(-n); });
-  return { senhas: formas.concat([v]), semZero: true };
-}
-function htmlSenhasPdf(senhas){
-  var semZero = false, lista = [];
-  senhas.forEach(function(v){
-    var f = formasSenhaPdf(v);
-    semZero = semZero || f.semZero;
-    f.senhas.forEach(function(x){ if (lista.indexOf(x) === -1) lista.push(x); });
   });
-  return (semZero ? '<div class="sub" style="margin:0 0 6px;">A planilha guardou a senha sem o zero da frente. Tente na ordem abaixo — a primeira costuma ser a certa.</div>' : '') +
-    lista.map(function(v){ return '<div class="linha"><code>' + escHtml(v) + '</code><button type="button" class="ebtn" data-copiar-senha="' + escHtml(v) + '" style="flex:none;">Copiar</button></div>'; }).join('') +
-    (semZero ? '<div class="sub" style="margin:10px 0 0;">Para corrigir de vez: Ações → Boletos por e-mail → Editar esta conta → digite a senha com o zero → Salvar.</div>' : '');
+}
+function temSenhaPdf(r){
+  if (!r.anexo || /sem-senha/i.test(r.anexo)) return false;
+  return regrasSenhaPdf(r.nome, r.desc).length > 0;
 }
 /* Janela com a senha do PDF (aberta pelo olho da tabela/lista). */
 function caixaSenhaPdf(r){
@@ -6527,9 +6539,7 @@ async function mostrarSenhaPdf(){
       caixa.textContent = 'Nenhuma senha cadastrada para "' + desc + '" em Ações → Boletos por e-mail.';
       return;
     }
-    var todas = [];
-    senhas.forEach(function(v){ formasSenhaPdf(v).senhas.forEach(function(x){ if (todas.indexOf(x) === -1) todas.push(x); }); });
-    caixa.innerHTML = '<span>Senha do PDF' + (todas.length > 1 ? ' (tente na ordem)' : '') + ':</span>' + todas.map(function(v){
+    caixa.innerHTML = '<span>Senha do PDF:</span>' + senhas.map(function(v){
       return '<code>' + escHtml(v) + '</code><button type="button" class="anexo-acao" data-copiar-senha="' + escHtml(v) + '" style="margin-left:0">Copiar</button>';
     }).join('');
   } catch (e) {
@@ -8030,7 +8040,8 @@ async function lerImportacao(token, alvo){
   return ((await r.json()).value || []).map(function(row){
     var v = row.values[0], t = function(i){ return v[i] == null ? '' : String(v[i]); };
     return { _index: row.index, id: t(0), ativo: t(1) !== 'Não', remetente: t(2), assunto: t(3), texto: t(4),
-             nome: t(5), desc: t(6), tipo: t(7), senha: t(8), atualizado: t(9) };
+             nome: t(5), desc: t(6), tipo: t(7), senha: t(8), atualizado: t(9),
+             senhaNumero: typeof v[8] === 'number' };
   });
 }
 /* O Excel pode devolver "Atualizado em" como numero serial (46306.43...): vira dd/mm/aaaa hh:mm. */
