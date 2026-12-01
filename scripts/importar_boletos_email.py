@@ -44,7 +44,7 @@ from datetime import date, datetime, timedelta
 
 import msal
 import requests
-from pypdf import PdfReader
+from pypdf import PdfReader, PdfWriter
 
 try:
     from zoneinfo import ZoneInfo
@@ -226,6 +226,32 @@ def texto_pdf(conteudo, senhas):
         else:
             raise ValueError("PDF protegido por senha (nenhuma senha conhecida abriu)")
     return "\n".join((p.extract_text() or "") for p in leitor.pages)
+
+
+def pdf_sem_senha(conteudo, senhas):
+    """Copia do PDF sem a senha, para o anexo do CAP abrir direto. Se nao der
+    (PDF sem senha ou erro ao regravar), devolve o original."""
+    try:
+        leitor = PdfReader(io.BytesIO(conteudo))
+        if not leitor.is_encrypted:
+            return conteudo
+        for s in [""] + senhas:
+            try:
+                if leitor.decrypt(s):
+                    break
+            except Exception:
+                continue
+        else:
+            return conteudo
+        escritor = PdfWriter()
+        for pagina in leitor.pages:
+            escritor.add_page(pagina)
+        saida = io.BytesIO()
+        escritor.write(saida)
+        return saida.getvalue()
+    except Exception as exc:
+        print(f"  (nao consegui tirar a senha do PDF: {exc})")
+        return conteudo
 
 
 RE_CONSUMO = re.compile(  # conta de consumo / arrecadação: 4 blocos de 11 + DV, começa com 8
@@ -621,6 +647,8 @@ def main():
                 if len(candidatas) == 1:
                     erros[chave_conta(candidatas[0]["nome"], candidatas[0]["desc"])] = str(exc)
                 continue
+            # O anexo vai para o CAP ja sem a senha (abre direto no app).
+            conteudo = pdf_sem_senha(conteudo, senhas)
             # O corpo ajuda quando o PDF nao traz algum dado (ou vice-versa).
             texto = texto + "\n" + corpo
         else:

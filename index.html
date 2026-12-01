@@ -1155,6 +1155,10 @@
   .anexo-atual .anexo-acao{margin-left:auto;background:none;border:1px solid var(--border-strong);border-radius:6px;
     color:var(--ink-soft);font:600 12.3px var(--sans);padding:4px 10px;cursor:pointer;}
   .anexo-atual .anexo-acao:hover{border-color:var(--critical);color:var(--critical);}
+  .anexo-atual .anexo-senha:hover{border-color:var(--chart-soft);color:var(--chart-soft);}
+  .anexo-atual .anexo-senha + .anexo-acao{margin-left:0;}
+  .anexo-atual .anexo-senha-valor{flex-basis:100%;display:flex;align-items:center;gap:8px;color:var(--ink);}
+  .anexo-atual .anexo-senha-valor code{font:600 14px var(--mono, monospace);letter-spacing:.06em;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:2px 8px;}
   .anexo-atual.removido{border-style:dashed;border-color:var(--critical);color:var(--critical);}
   .anexo-atual.removido a{display:none;}
   .anexo-atual.removido .anexo-acao:hover{border-color:var(--ink-soft);color:var(--ink);}
@@ -6408,12 +6412,62 @@ function desenharAnexoAtual(c, url){
     ? '<span>O ' + c.rotulo + ' salvo será removido ao clicar em Salvar alterações.</span>' +
       '<button type="button" class="anexo-acao" data-anexo-desfazer="' + c.chave + '">Desfazer</button>'
     : '<span>' + (c.rotulo === 'boleto' ? 'Boleto' : 'Comprovante') + ' já salvo neste lançamento.</span>' + abrir +
+      (c.chave === 'boleto' ? '<button type="button" class="anexo-acao anexo-senha" data-anexo-senha="1" title="Mostra a senha do PDF cadastrada em Boletos por e-mail">🔑 Senha do PDF</button>' : '') +
       '<button type="button" class="anexo-acao" data-anexo-remover="' + c.chave + '">Remover</button>';
+}
+/* Senha do PDF: alguns boletos (cartoes, Claro...) chegam com PDF protegido. A
+   senha ja esta no cadastro de Boletos por e-mail (aba Importacao da planilha);
+   depois da senha das acoes, mostra a do cadastro da mesma pessoa + descricao. */
+async function mostrarSenhaPdf(){
+  var el = document.getElementById('nf_anexoBoletoAtual');
+  var nome = document.getElementById('nf_nome').value;
+  var desc = document.getElementById('nf_desc').value;
+  var antigo = el.querySelector('.anexo-senha-valor');
+  if (antigo) antigo.remove();
+  var caixa = document.createElement('div');
+  caixa.className = 'anexo-senha-valor';
+  caixa.textContent = 'Buscando a senha…';
+  el.appendChild(caixa);
+  try {
+    if (!IMP_DADOS.length){
+      var token = await getToken();
+      var alvo = await obterArquivoAlvo(token, DRIVE_ID, ITEM_ID);
+      IMP_DADOS = await lerImportacao(token, alvo);
+    }
+    var semParcela = function(t){ return chaveTexto(String(t || '').replace(/\s*-\s*Parcela\s+\d+(\/\d+)?\s*$/i, '')); };
+    var achados = IMP_DADOS.filter(function(o){
+      return o.senha && semParcela(o.desc) === semParcela(desc) && (!o.nome || chaveTexto(o.nome) === chaveTexto(nome));
+    });
+    var senhas = achados.map(function(o){ return o.senha; }).filter(function(v, i, a){ return a.indexOf(v) === i; });
+    if (!senhas.length){
+      caixa.textContent = 'Nenhuma senha cadastrada para "' + desc + '" em Ações → Boletos por e-mail.';
+      return;
+    }
+    caixa.innerHTML = '<span>Senha do PDF:</span>' + senhas.map(function(v){
+      return '<code>' + escHtml(v) + '</code><button type="button" class="anexo-acao" data-copiar-senha="' + escHtml(v) + '" style="margin-left:0">Copiar</button>';
+    }).join('');
+  } catch (e) {
+    caixa.textContent = 'Não consegui ler o cadastro: ' + (e && e.message ? e.message : e);
+  }
 }
 function mostrarAnexosAtuais(entry){
   ANEXO_CAMPOS.forEach(function(c){ desenharAnexoAtual(c, entry ? entry[c.campo] : ''); });
 }
 document.getElementById('entryForm').addEventListener('click', function(ev){
+  var verSenha = ev.target.closest('[data-anexo-senha]');
+  var copiar = ev.target.closest('[data-copiar-senha]');
+  if (verSenha){
+    ev.preventDefault();
+    pedirSenha('Digite a senha das ações para ver a senha do PDF:', function(ok){ if (ok) mostrarSenhaPdf(); });
+    return;
+  }
+  if (copiar){
+    ev.preventDefault();
+    var v = copiar.getAttribute('data-copiar-senha');
+    try { navigator.clipboard.writeText(v).then(function(){ showToast('Senha copiada.'); }, function(){ showToast('Senha: ' + v); }); }
+    catch (e2) { showToast('Senha: ' + v); }
+    return;
+  }
   var rem = ev.target.closest('[data-anexo-remover]');
   var des = ev.target.closest('[data-anexo-desfazer]');
   var lim = ev.target.closest('[data-limpar-anexo]');
