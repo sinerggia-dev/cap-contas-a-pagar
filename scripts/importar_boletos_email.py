@@ -208,6 +208,10 @@ def texto_bate(alvo, texto, texto_digitos):
         return True
     dig = so_digitos(alvo)
     if dig and len(dig) >= max(4, len(re.sub(r"\s", "", alvo)) * 0.6):
+        # Numero curto (final do cartao: 2049, 4128): precisa aparecer sozinho no
+        # texto ("**** 4128", "final 4128"), nao no meio do codigo de barras/valores.
+        if len(dig) <= 6:
+            return re.search(r"(?<!\d)0*" + dig.lstrip("0") + r"(?!\d)", texto or "") is not None
         return dig.lstrip("0") in texto_digitos
     return re.sub(r"\s+", " ", sem_acento(alvo)) in re.sub(r"\s+", " ", sem_acento(texto))
 
