@@ -908,6 +908,20 @@
     color:#25d366;background:transparent;border:none;cursor:pointer;margin-right:2px;padding:0;}
   .row-wa:hover{background:rgba(37,211,102,.14);}
   .row-wa svg{width:14px;height:14px;}
+  /* Olho ao lado do DOC: mostra a senha do PDF (depois da senha das acoes). */
+  .row-olho{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;
+    color:var(--ink-muted);background:transparent;border:none;cursor:pointer;margin-left:2px;padding:0;vertical-align:middle;}
+  .row-olho:hover{background:var(--surface-3);color:var(--chart-soft);}
+  .row-olho svg{width:14px;height:14px;}
+  .m-anexos .row-olho{width:30px;height:30px;}
+  .m-anexos .row-olho svg{width:17px;height:17px;}
+  .senha-pdf-box{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:16px;}
+  .senha-pdf-box .caixa{background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;padding:18px 20px;max-width:420px;width:100%;color:var(--ink);font:14px var(--sans);}
+  .senha-pdf-box h4{margin:0 0 4px;font-size:15.5px;}
+  .senha-pdf-box .sub{color:var(--ink-muted);font-size:12.9px;margin-bottom:14px;}
+  .senha-pdf-box .linha{display:flex;align-items:center;gap:10px;margin:8px 0;}
+  .senha-pdf-box code{font:700 20px var(--mono);letter-spacing:.08em;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:6px 12px;}
+  .senha-pdf-box .acoes{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;}
   .m-anexos .row-wa{width:30px;height:30px;}
   .m-anexos .row-wa svg{width:17px;height:17px;}
   /* Selecao para excluir varios de uma vez. */
@@ -4357,6 +4371,11 @@ function renderKpis(rows){
   });
 }
 
+function botaoOlhoSenha(r){
+  if (!r.anexo) return '';
+  return '<button type="button" class="row-olho" data-senha-pdf="' + r.id + '|' + r._rowIndex + '" title="Ver a senha do PDF" aria-label="Ver a senha do PDF">' +
+    '<svg viewBox="0 0 24 24" fill="none"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/></svg></button>';
+}
 function anexoIcon(r, url, nome, key, label){
   var title = nome ? 'Abrir ' + nome : label;
   if (!url) return '<span class="attach off"><svg viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.6"/></svg></span>';
@@ -4401,7 +4420,7 @@ var COLUMNS = {
   pago:    {label:'Valor Pago', cls:'num', cellCls:'num muted', render:function(r){ return r.cobrado!=null ? brl(r.cobrado) : '—'; }},
   obs:     {label:'Observação', cellCls:'desc-cell muted', titleAttr:function(r){ return (r.obs||'').replace(/"/g,'&quot;'); }, render:function(r){ return r.obs||'—'; }},
   doc:     {label:'Doc', cellCls:'', render:function(r){
-    return anexoIcon(r, r.anexo, r.anexoNome, 'boleto', 'Abrir boleto');
+    return '<span style="white-space:nowrap">' + anexoIcon(r, r.anexo, r.anexoNome, 'boleto', 'Abrir boleto') + botaoOlhoSenha(r) + '</span>';
   }},
   comp:    {label:'Comp', cellCls:'', render:function(r){
     return anexoIcon(r, r.anexoComprovante, r.anexoComprovanteNome, 'comp', 'Abrir comprovante');
@@ -5830,7 +5849,7 @@ function renderMobile(rows, rowsSemStatus){
       : '<div class="m-abrir">' + miolo + '</div>';
     return '<div class="m-item ' + cls + '">' + abrir +
       '<div class="m-dir"><span class="m-val">' + brl(r.valor) + '</span>' +
-        '<span class="m-anexos">' + anexoMobile(r.anexo, 'Abrir boleto') + anexoMobile(r.anexoComprovante, 'Abrir comprovante') +
+        '<span class="m-anexos">' + anexoMobile(r.anexo, 'Abrir boleto') + botaoOlhoSenha(r) + anexoMobile(r.anexoComprovante, 'Abrir comprovante') +
           '<button type="button" class="row-wa" data-wa-lanc="' + r.id + '|' + r._rowIndex + '" aria-label="Enviar ' + escHtml(r.desc || 'lançamento') + ' pelo WhatsApp"><svg viewBox="0 0 24 24" fill="none"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 8.8c.2 2.4 2.6 5 5.4 5.5l.9-1.2-1.6-.9-.7.7c-1-.4-1.9-1.3-2.3-2.3l.7-.7-.8-1.6-1.6.5Z" fill="currentColor"/></svg></button>' +
           (editor ? '<button type="button" class="row-copy" data-rawid="' + r.id + '" data-rowidx="' + r._rowIndex + '" aria-label="Copiar e projetar ' + escHtml(r.desc || 'lançamento') + '"><svg viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>' : '') +
         '</span></div>' +
@@ -6068,7 +6087,7 @@ document.getElementById('descRankGroupSel').addEventListener('change', function(
 });
 
 document.getElementById('tableBody').addEventListener('click', function(ev){
-  if (ev.target.closest('.row-edit, .row-del, .row-copy, .row-wa, .row-sel, .attach-file, .attach')) return;
+  if (ev.target.closest('.row-edit, .row-del, .row-copy, .row-wa, .row-olho, .row-sel, .attach-file, .attach')) return;
   var trEl = ev.target.closest('tr[data-nome]');
   if (!trEl) return;
   var nomeTbl = trEl.getAttribute('data-nome');
@@ -6418,6 +6437,59 @@ function desenharAnexoAtual(c, url){
 /* Senha do PDF: alguns boletos (cartoes, Claro...) chegam com PDF protegido. A
    senha ja esta no cadastro de Boletos por e-mail (aba Importacao da planilha);
    depois da senha das acoes, mostra a do cadastro da mesma pessoa + descricao. */
+async function buscarSenhasPdf(nome, desc){
+  if (!IMP_DADOS.length){
+    var token = await getToken();
+    var alvo = await obterArquivoAlvo(token, DRIVE_ID, ITEM_ID);
+    IMP_DADOS = await lerImportacao(token, alvo);
+  }
+  var semParcela = function(t){ return chaveTexto(String(t || '').replace(/\s*-\s*Parcela\s+\d+(\/\d+)?\s*$/i, '')); };
+  return IMP_DADOS.filter(function(o){
+    return o.senha && semParcela(o.desc) === semParcela(desc) && (!o.nome || chaveTexto(o.nome) === chaveTexto(nome));
+  }).map(function(o){ return o.senha; }).filter(function(v, i, a){ return a.indexOf(v) === i; });
+}
+/* Janela com a senha do PDF (aberta pelo olho da tabela/lista). */
+function caixaSenhaPdf(r){
+  var antiga = document.getElementById('senhaPdfBox');
+  if (antiga) antiga.remove();
+  var box = document.createElement('div');
+  box.id = 'senhaPdfBox';
+  box.className = 'senha-pdf-box';
+  box.innerHTML = '<div class="caixa" role="dialog" aria-label="Senha do PDF"><h4>Senha do PDF</h4>' +
+    '<div class="sub">' + escHtml(r.desc || '') + ' · ' + escHtml(r.nome || '') + '</div>' +
+    '<div class="corpo">Buscando a senha…</div>' +
+    '<div class="acoes">' + (r.anexo ? '<a class="ebtn" href="' + escHtml(r.anexo) + '" target="_blank" rel="noopener" style="text-decoration:none;flex:none;">Abrir boleto</a>' : '') +
+    '<button type="button" class="ebtn" data-fechar-senha-pdf style="flex:none;">Fechar</button></div></div>';
+  document.body.appendChild(box);
+  box.addEventListener('click', function(ev){
+    if (ev.target === box || ev.target.closest('[data-fechar-senha-pdf]')){ box.remove(); return; }
+    var c = ev.target.closest('[data-copiar-senha]');
+    if (c){
+      var v = c.getAttribute('data-copiar-senha');
+      try { navigator.clipboard.writeText(v).then(function(){ showToast('Senha copiada.'); }, function(){ showToast('Senha: ' + v); }); }
+      catch (e2) { showToast('Senha: ' + v); }
+    }
+  });
+  var corpo = box.querySelector('.corpo');
+  buscarSenhasPdf(r.nome, r.desc).then(function(senhas){
+    corpo.innerHTML = senhas.length
+      ? senhas.map(function(v){ return '<div class="linha"><code>' + escHtml(v) + '</code><button type="button" class="ebtn" data-copiar-senha="' + escHtml(v) + '" style="flex:none;">Copiar</button></div>'; }).join('')
+      : 'Nenhuma senha cadastrada para esta conta em Ações → Boletos por e-mail. Se o PDF abre sem senha, não precisa.';
+  }, function(e){
+    corpo.textContent = 'Não consegui ler o cadastro: ' + (e && e.message ? e.message : e);
+  });
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-senha-pdf]');
+  if (!b) return;
+  ev.preventDefault();
+  ev.stopPropagation();
+  var p = b.getAttribute('data-senha-pdf').split('|');
+  var r = DATA.filter(function(x){ return String(x.id) === p[0] && String(x._rowIndex) === p[1]; })[0] ||
+          DATA.filter(function(x){ return String(x.id) === p[0]; })[0];
+  if (!r){ showToast('Lançamento não encontrado — atualize a lista.'); return; }
+  pedirSenha('Digite a senha das ações para ver a senha do PDF:', function(ok){ if (ok) caixaSenhaPdf(r); });
+}, true);
 async function mostrarSenhaPdf(){
   var el = document.getElementById('nf_anexoBoletoAtual');
   var nome = document.getElementById('nf_nome').value;
@@ -6429,16 +6501,7 @@ async function mostrarSenhaPdf(){
   caixa.textContent = 'Buscando a senha…';
   el.appendChild(caixa);
   try {
-    if (!IMP_DADOS.length){
-      var token = await getToken();
-      var alvo = await obterArquivoAlvo(token, DRIVE_ID, ITEM_ID);
-      IMP_DADOS = await lerImportacao(token, alvo);
-    }
-    var semParcela = function(t){ return chaveTexto(String(t || '').replace(/\s*-\s*Parcela\s+\d+(\/\d+)?\s*$/i, '')); };
-    var achados = IMP_DADOS.filter(function(o){
-      return o.senha && semParcela(o.desc) === semParcela(desc) && (!o.nome || chaveTexto(o.nome) === chaveTexto(nome));
-    });
-    var senhas = achados.map(function(o){ return o.senha; }).filter(function(v, i, a){ return a.indexOf(v) === i; });
+    var senhas = await buscarSenhasPdf(nome, desc);
     if (!senhas.length){
       caixa.textContent = 'Nenhuma senha cadastrada para "' + desc + '" em Ações → Boletos por e-mail.';
       return;
