@@ -2002,7 +2002,7 @@
 "Natanael Silva",
 "Envio de Boleto",
 46357,
-"",
+46357,
 "Cartão Itaú 3428",
 "Cartão de Crédito",
 "A Vencer",
@@ -10437,6 +10437,174 @@
 "",
 "",
 "Importado do e-mail (30/11/2026)"
+]
+]
+},
+{
+"index": 435,
+"values": [
+[
+460,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46366,
+"",
+"Condomínio Apto 102",
+"Condomínio",
+"A Vencer",
+"",
+1038.82,
+"",
+"",
+"",
+"",
+"Importado do e-mail (02/12/2026)"
+]
+]
+},
+{
+"index": 436,
+"values": [
+[
+461,
+"",
+"",
+"Natanael Silva",
+"Envio de Boleto",
+46366,
+"",
+"Cartão Inter",
+"Cartão de Crédito",
+"A Vencer",
+"",
+0,
+"",
+"",
+"",
+"",
+"⏳ Aguardando boleto — previsto pelo histórico (vence todo dia 10)"
+]
+]
+},
+{
+"index": 437,
+"values": [
+[
+462,
+"",
+"",
+"Natanael Silva",
+"Envio de Boleto",
+46384,
+"",
+"Cartão Itaú - 2242",
+"Cartão de Crédito",
+"A Vencer",
+"",
+0,
+"",
+"",
+"",
+"",
+"⏳ Aguardando boleto — previsto pelo histórico (vence todo dia 25)"
+]
+]
+},
+{
+"index": 438,
+"values": [
+[
+463,
+"",
+"",
+"Natanael Silva",
+"Envio de Boleto",
+46370,
+"",
+"Cartão Carrefour",
+"Cartão de Crédito",
+"A Vencer",
+"",
+0,
+"",
+"",
+"",
+"",
+"⏳ Aguardando boleto — previsto pelo histórico (vence todo dia 14)"
+]
+]
+},
+{
+"index": 439,
+"values": [
+[
+464,
+"",
+"",
+"Natanael Silva",
+"Envio de Boleto",
+46379,
+"",
+"Cartão Midway Riachuelo",
+"Cartão de Crédito",
+"A Vencer",
+"",
+0,
+"",
+"",
+"",
+"",
+"⏳ Aguardando boleto — previsto pelo histórico (vence todo dia 23)"
+]
+]
+},
+{
+"index": 440,
+"values": [
+[
+465,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46367,
+"",
+"Neoenergia Apto 102",
+"Energia",
+"A Vencer",
+"",
+0,
+"",
+"",
+"",
+"",
+"⏳ Aguardando boleto — previsto pelo histórico (vence todo dia 11)"
+]
+]
+},
+{
+"index": 441,
+"values": [
+[
+466,
+"",
+"",
+"Felipe Hozana",
+"Envio de Boleto",
+46367,
+"",
+"Neoenergia Apto 201",
+"Energia",
+"A Vencer",
+"",
+0,
+"",
+"",
+"",
+"",
+"⏳ Aguardando boleto — previsto pelo histórico (vence todo dia 11)"
 ]
 ]
 }
