@@ -2655,7 +2655,7 @@
 "Negociação",
 "A Vencer",
 "",
-1647,
+2577.04,
 "",
 "",
 "",
@@ -2703,7 +2703,7 @@
 "Negociação",
 "Pago",
 "",
-1647,
+2577.04,
 "",
 "",
 "https://sinerggiacombr.sharepoint.com/sites/ProjetosPowerBi/Shared%20Documents/Gest%C3%A3o%20Financeira%20Claude/Anexos/comprovante-121-1793393867223.jpeg",
@@ -2727,7 +2727,7 @@
 "Negociação",
 "A Vencer",
 "",
-1647,
+2577.04,
 "",
 "",
 "",
@@ -4929,11 +4929,11 @@
 "",
 "Ivanilda Hozana",
 "Envio de Boleto",
-46420,
-"",
-"PicPay - Parcela 4/25",
+46327,
+46327,
+"PicPay - Ivanilda - Parcela 1/25",
 "Negociação",
-"A Vencer",
+"Pago",
 "",
 1647,
 "",
@@ -4953,11 +4953,11 @@
 "",
 "Ivanilda Hozana",
 "Envio de Boleto",
-46447,
-"",
-"PicPay - Parcela 5/25",
+46357,
+46357,
+"PicPay - Ivanilda - Parcela 2/25",
 "Negociação",
-"A Vencer",
+"Pago",
 "",
 1647,
 "",
@@ -4977,9 +4977,9 @@
 "",
 "Ivanilda Hozana",
 "Envio de Boleto",
-46478,
+46388,
 "",
-"PicPay - Parcela 6/25",
+"PicPay - Ivanilda - Parcela 3/25",
 "Negociação",
 "A Vencer",
 "",
@@ -10605,6 +10605,1254 @@
 "",
 "",
 "Importado do e-mail (06/12/2026)"
+]
+]
+},
+{
+"index": 442,
+"values": [
+[
+467,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46360,
+46360,
+"Parcelamento IRRF - Ivanilda - Parcela 1/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"https://sinerggiacombr.sharepoint.com/sites/ProjetosPowerBi/Shared%20Documents/Gest%C3%A3o%20Financeira%20Claude/Anexos/boleto-467-1796682498009.pdf",
+"https://sinerggiacombr.sharepoint.com/sites/ProjetosPowerBi/Shared%20Documents/Gest%C3%A3o%20Financeira%20Claude/Anexos/comprovante-467-1796682499529.jpeg",
+"",
+""
+]
+]
+},
+{
+"index": 443,
+"values": [
+[
+468,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46386,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 2/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 444,
+"values": [
+[
+474,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46568,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 8/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 445,
+"values": [
+[
+475,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46598,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 9/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 446,
+"values": [
+[
+476,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46629,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 10/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 447,
+"values": [
+[
+477,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46660,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 11/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 448,
+"values": [
+[
+478,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46690,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 12/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 449,
+"values": [
+[
+479,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46721,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 13/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 450,
+"values": [
+[
+480,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46751,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 14/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 451,
+"values": [
+[
+481,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46782,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 15/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 452,
+"values": [
+[
+482,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46812,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 16/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 453,
+"values": [
+[
+483,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46842,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 17/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 454,
+"values": [
+[
+484,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46873,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 18/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 455,
+"values": [
+[
+485,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46903,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 19/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 456,
+"values": [
+[
+486,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46934,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 20/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 457,
+"values": [
+[
+487,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46964,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 21/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 458,
+"values": [
+[
+488,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46995,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 22/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 459,
+"values": [
+[
+489,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+47026,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 23/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 460,
+"values": [
+[
+490,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+47056,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 24/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 461,
+"values": [
+[
+491,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+47087,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 25/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 462,
+"values": [
+[
+492,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+47117,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 26/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 463,
+"values": [
+[
+494,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+47177,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 28/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 464,
+"values": [
+[
+495,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+47207,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 29/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 465,
+"values": [
+[
+496,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+47238,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 30/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 466,
+"values": [
+[
+497,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+47268,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 31/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 467,
+"values": [
+[
+498,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+47299,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 32/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 468,
+"values": [
+[
+499,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+47329,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 33/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 469,
+"values": [
+[
+500,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+47360,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 34/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 470,
+"values": [
+[
+501,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+47391,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 35/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 471,
+"values": [
+[
+502,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+47421,
+"",
+"Parcelamento IRRF - Ivanilda - Parcela 36/36",
+"Parcelamento",
+"A Vencer",
+"",
+539.83,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 472,
+"values": [
+[
+503,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46419,
+"",
+"PicPay - Ivanilda - Parcela 4/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 473,
+"values": [
+[
+504,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46447,
+"",
+"PicPay - Ivanilda - Parcela 5/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 474,
+"values": [
+[
+505,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46478,
+"",
+"PicPay - Ivanilda - Parcela 6/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 475,
+"values": [
+[
+506,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46508,
+"",
+"PicPay - Ivanilda - Parcela 7/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 476,
+"values": [
+[
+507,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46539,
+"",
+"PicPay - Ivanilda - Parcela 8/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 477,
+"values": [
+[
+508,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46569,
+"",
+"PicPay - Ivanilda - Parcela 9/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 478,
+"values": [
+[
+509,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46600,
+"",
+"PicPay - Ivanilda - Parcela 10/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 479,
+"values": [
+[
+510,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46631,
+"",
+"PicPay - Ivanilda - Parcela 11/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 480,
+"values": [
+[
+511,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46661,
+"",
+"PicPay - Ivanilda - Parcela 12/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 481,
+"values": [
+[
+512,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46692,
+"",
+"PicPay - Ivanilda - Parcela 13/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 482,
+"values": [
+[
+513,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46722,
+"",
+"PicPay - Ivanilda - Parcela 14/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 483,
+"values": [
+[
+514,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46753,
+"",
+"PicPay - Ivanilda - Parcela 15/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 484,
+"values": [
+[
+515,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46784,
+"",
+"PicPay - Ivanilda - Parcela 16/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 485,
+"values": [
+[
+516,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46813,
+"",
+"PicPay - Ivanilda - Parcela 17/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 486,
+"values": [
+[
+517,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46844,
+"",
+"PicPay - Ivanilda - Parcela 18/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 487,
+"values": [
+[
+518,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46874,
+"",
+"PicPay - Ivanilda - Parcela 19/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 488,
+"values": [
+[
+519,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46905,
+"",
+"PicPay - Ivanilda - Parcela 20/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 489,
+"values": [
+[
+520,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46935,
+"",
+"PicPay - Ivanilda - Parcela 21/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 490,
+"values": [
+[
+521,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46966,
+"",
+"PicPay - Ivanilda - Parcela 22/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 491,
+"values": [
+[
+522,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46997,
+"",
+"PicPay - Ivanilda - Parcela 23/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 492,
+"values": [
+[
+523,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+47027,
+"",
+"PicPay - Ivanilda - Parcela 24/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 493,
+"values": [
+[
+524,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+47058,
+"",
+"PicPay - Ivanilda - Parcela 25/25",
+"Negociação",
+"A Vencer",
+"",
+1647,
+"",
+"",
+"",
+"",
+""
 ]
 ]
 }
