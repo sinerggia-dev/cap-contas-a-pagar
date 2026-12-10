@@ -4351,10 +4351,12 @@ function renderImportadosHoje(){
   var intervalo = periodoImportacao();
   var datas = intervalo.inicio.split('-').reverse().join('/') + ' a ' + intervalo.fim.split('-').reverse().join('/');
   document.getElementById('importadosHoje').innerHTML =
-    '<strong>Importados · ' + datas + ' · ' + rows.length + ' boletos</strong><div>Total: ' +
-    brl(sum(rows,function(r){return r.valor;})) + '</div>' +
-    '<button type="button" class="ebtn ghost" id="verImportadosHoje" aria-pressed="' + somenteImportadosHoje + '">' +
-    (somenteImportadosHoje ? 'Voltar à lista' : 'Ver boletos') + '</button>';
+    '<strong style="display:block;margin-bottom:8px">Importados · ' + datas + '</strong>' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;font-size:clamp(11px,3.2vw,16px)">' +
+    '<span style="white-space:nowrap">' + rows.length + ' boletos</span>' +
+    '<span style="white-space:nowrap">Total: <b>' + brl(sum(rows,function(r){return r.valor;})) + '</b></span>' +
+    '<button type="button" class="ebtn ghost" style="white-space:nowrap;font-size:inherit;padding:8px;min-width:0" id="verImportadosHoje" aria-pressed="' + somenteImportadosHoje + '">' +
+    (somenteImportadosHoje ? 'Voltar à lista' : 'Ver boletos') + '</button></div>';
   document.getElementById('verImportadosHoje').onclick = function(){ somenteImportadosHoje = !somenteImportadosHoje; render(); };
 }
 
