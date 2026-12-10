@@ -4353,7 +4353,6 @@ function renderImportadosHoje(){
   document.getElementById('importadosHoje').innerHTML =
     '<strong>Importados · ' + datas + ' · ' + rows.length + ' boletos</strong><div>Total: ' +
     brl(sum(rows,function(r){return r.valor;})) + '</div>' +
-    '<small>Cinco dias anteriores e hoje · horário de Recife. Registros antigos usam a data indicada em “Importado do e-mail”.</small><br>' +
     '<button type="button" class="ebtn ghost" id="verImportadosHoje" aria-pressed="' + somenteImportadosHoje + '">' +
     (somenteImportadosHoje ? 'Voltar à lista' : 'Ver boletos') + '</button>';
   document.getElementById('verImportadosHoje').onclick = function(){ somenteImportadosHoje = !somenteImportadosHoje; render(); };
