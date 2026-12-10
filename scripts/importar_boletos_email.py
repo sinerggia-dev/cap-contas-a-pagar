@@ -482,6 +482,15 @@ def subir_boleto(headers, conteudo, desc, venc, sem_senha=False):
     return resp.json().get("webUrl", "")
 
 
+def marcar_importacao(observacao):
+    """Guarda a primeira importação; releituras não contam como novos boletos."""
+    texto = str(observacao or "")
+    if "[CAP importado em " in texto:
+        return texto
+    instante = datetime.now(ZoneInfo("America/Recife")).isoformat(timespec="seconds")
+    return (texto + "\n" if texto else "") + f"[CAP importado em {instante}]"
+
+
 def gravar_linha(headers, index, valores):
     base = f"{GRAPH}/drives/{DRIVE_ID}/items/{ITEM_ID}/workbook/tables/TabelaLancamentos/rows"
     h = {**headers, "Content-Type": "application/json"}
@@ -743,6 +752,7 @@ def main():
                     if sem_anexo:
                         v[13] = subir_boleto(headers, conteudo, desc_final, venc, sem_senha)
                     v[10] = linha_digitavel(barra) if barra else v[10]
+                    v[16] = marcar_importacao(v[16])
                     gravar_linha(headers, linha["index"], v)
                     linha["values"] = v
             else:
@@ -780,6 +790,7 @@ def main():
                         v[6], v[9], v[12] = data_para_serial(data_pag), "Pago", valor
                         if "já paga" not in str(v[16]):
                             v[16] = (str(v[16]) + " - " if v[16] else "") + "fatura com total a pagar R$ 0,00 (já paga)"
+                    v[16] = marcar_importacao(v[16])
                     gravar_linha(headers, linha["index"], v)
                     linha["values"] = v
         else:
@@ -793,6 +804,7 @@ def main():
                      data_para_serial(data_pag) if quitada else "", desc_final, regra["tipo"],
                      "Pago" if quitada else "A Vencer", linha_digitavel(barra), valor,
                      valor if quitada else "", url_boleto, "", "", nota]
+                v[16] = marcar_importacao(v[16])
                 gravar_linha(headers, None, v)
                 lancamentos.append({"index": len(lancamentos), "values": v})
         resumo.append(acao + (" (simulação)" if SIMULAR else ""))

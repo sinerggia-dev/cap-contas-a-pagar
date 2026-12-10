@@ -2492,6 +2492,7 @@
 
     <!-- So no celular (Modelo F): resumo, chips de status e a lista em cartoes. -->
     <section class="m-resumo mobile-only" id="mResumo" aria-label="Resumo"></section>
+    <section id="importadosHoje" aria-label="Boletos importados hoje" style="order:-1;grid-column:1/-1;padding:14px;border:1px solid var(--line);border-radius:16px;margin-bottom:12px"></section>
     <div class="m-chips mobile-only" id="mChips" role="group" aria-label="Status"></div>
     <div class="m-ordem mobile-only" id="mOrdem">
       <span id="mOrdemQtd"></span>
@@ -4317,8 +4318,38 @@ function rowMatchesFilterValue(r, f, v){
   }
   return String(r[f.key]) === String(v);
 }
+var somenteImportadosHoje = false;
+function diaImportacaoHoje(){
+  return new Intl.DateTimeFormat('sv-SE', {timeZone:'America/Recife',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+}
+function importadoHoje(r){
+  var marca = String(r.obs || '').match(/\[CAP importado em (\d{4}-\d{2}-\d{2})T/);
+  return !!marca && marca[1] === diaImportacaoHoje();
+}
+function importadosDoDia(){
+  var vistos = new Set();
+  return DATA.filter(function(r){
+    if (!importadoHoje(r)) return false;
+    if (Array.isArray(state.nome) && state.nome.indexOf(r.nome) === -1) return false;
+    var chave = r.id || r._rowIndex;
+    if (vistos.has(chave)) return false;
+    vistos.add(chave); return true;
+  });
+}
+function renderImportadosHoje(){
+  var rows = importadosDoDia();
+  document.getElementById('importadosHoje').innerHTML =
+    '<strong>Importados hoje · ' + rows.length + ' boletos</strong><div>Total: ' +
+    brl(sum(rows,function(r){return r.valor;})) + '</div>' +
+    '<small>Data da importação · horário de Recife. Registros antigos sem essa data não entram na contagem.</small><br>' +
+    '<button type="button" class="ebtn ghost" id="verImportadosHoje" aria-pressed="' + somenteImportadosHoje + '">' +
+    (somenteImportadosHoje ? 'Voltar à lista' : 'Ver boletos') + '</button>';
+  document.getElementById('verImportadosHoje').onclick = function(){ somenteImportadosHoje = !somenteImportadosHoje; render(); };
+}
+
 function filtered(excluirChaves){
   excluirChaves = excluirChaves || [];
+  if (somenteImportadosHoje) return importadosDoDia();
   var termos = termosBusca();
   return DATA.filter(function(r){
     /* A busca é global de propósito: vale aqui e não em excluirChaves, para
@@ -5697,6 +5728,7 @@ document.getElementById('excluirSelBtn').addEventListener('click', function(){
 });
 
 function render(){
+  renderImportadosHoje();
   var rows = filtered();
   sincronizarFiltroNome();
   mostrarPeriodoAtivo();
@@ -6746,14 +6778,8 @@ document.getElementById('cancelEntryBtn').addEventListener('click', function(){
   limparNomesAnexo();
 });
 
-/* Senha de autorizacao. A valida fica na aba "Config" da planilha financeira,
-   so como hash SHA-256 com sal (nunca o texto). Enquanto o administrador nao
-   redefinir, vale a senha de fabrica abaixo — que esta escrita neste arquivo
-   publico, por isso o painel avisa ate ela ser trocada. A aba nao entra na
-   sincronizacao do GitHub (scripts/sincronizar_*.py so copiam lancamentos e
-   usuarios), entao o hash nao vai para o repositorio. */
-var SENHA_ACAO = '727349';
-var senhaConfig = null;   // { salt, hash } lido da planilha; null = vale SENHA_ACAO
+/* A senha de autorização fica somente na aba Config, como hash com sal. */
+var senhaConfig = null; // Sem configuração, nenhuma senha autoriza ações.
 var CONFIG_SHEET_NAME = 'Config';
 var CONFIG_TABLE_NAME = 'TabelaConfig';
 var CONFIG_COLS = ['Chave', 'Valor', 'Atualizado em'];
@@ -6765,13 +6791,13 @@ async function hashSenha(salt, senha){
   return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');
 }
 async function senhaConfere(valor){
-  if (!senhaConfig) return valor === SENHA_ACAO;
+  if (!senhaConfig) return false;
   return (await hashSenha(senhaConfig.salt, valor)) === senhaConfig.hash;
 }
 function configUrl(alvo, sufixo){
   return GRAPH_BASE + '/drives/' + alvo.driveId + '/items/' + alvo.itemId + '/workbook' + sufixo;
 }
-/* Le a senha da aba Config. Sem a aba (ainda nao redefinida) ou sem acesso: fica a de fabrica. */
+/* Sem configuração ou acesso, a autorização permanece bloqueada. */
 async function carregarSenhaConfig(){
   try {
     var token = await getToken();
@@ -6843,7 +6869,7 @@ function mostrarEstadoSenha(){
   if (!el) return;
   el.innerHTML = senhaConfig
     ? 'Redefinida em ' + escHtml(senhaConfig.atualizado || '—') + '.'
-    : '<b style="color:var(--atrasado);">Ainda é a senha de fábrica, que está visível no código público do site — redefina.</b>';
+    : '<b style="color:var(--atrasado);">Senha de autorização indisponível. Recarregue os dados ou use Esqueci a senha para configurá-la.</b>';
 }
 var senhaCallback = null;
 function pedirSenha(mensagem, callback){
