@@ -2492,7 +2492,7 @@
 
     <!-- So no celular (Modelo F): resumo, chips de status e a lista em cartoes. -->
     <section class="m-resumo mobile-only" id="mResumo" aria-label="Resumo"></section>
-    <section id="importadosHoje" aria-label="Boletos importados hoje" style="order:-1;grid-column:1/-1;padding:14px;border:1px solid var(--line);border-radius:16px;margin-bottom:12px"></section>
+    <section id="importadosHoje" aria-label="Boletos importados nos cinco dias anteriores e hoje" style="order:-1;grid-column:1/-1;padding:14px;border:1px solid var(--line);border-radius:16px;margin-bottom:12px"></section>
     <div class="m-chips mobile-only" id="mChips" role="group" aria-label="Status"></div>
     <div class="m-ordem mobile-only" id="mOrdem">
       <span id="mOrdemQtd"></span>
@@ -4322,12 +4322,19 @@ var somenteImportadosHoje = false;
 function diaImportacaoHoje(){
   return new Intl.DateTimeFormat('sv-SE', {timeZone:'America/Recife',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 }
+function periodoImportacao(){
+  var fim = diaImportacaoHoje();
+  var inicio = new Date(fim + 'T12:00:00Z');
+  inicio.setUTCDate(inicio.getUTCDate() - 5);
+  return {inicio:inicio.toISOString().slice(0,10), fim:fim};
+}
 function importadoHoje(r){
   var obs = String(r.obs || '');
   var marca = obs.match(/\[CAP importado em (\d{4}-\d{2}-\d{2})T/);
-  if (marca) return marca[1] === diaImportacaoHoje();
   var anterior = obs.match(/Importado do e-mail \((\d{2})\/(\d{2})\/(\d{4})\)/i);
-  return !!anterior && (anterior[3] + '-' + anterior[2] + '-' + anterior[1]) === diaImportacaoHoje();
+  var dia = marca ? marca[1] : (anterior ? anterior[3] + '-' + anterior[2] + '-' + anterior[1] : '');
+  var intervalo = periodoImportacao();
+  return !!dia && dia >= intervalo.inicio && dia <= intervalo.fim;
 }
 function importadosDoDia(){
   var vistos = new Set();
@@ -4341,10 +4348,12 @@ function importadosDoDia(){
 }
 function renderImportadosHoje(){
   var rows = importadosDoDia();
+  var intervalo = periodoImportacao();
+  var datas = intervalo.inicio.split('-').reverse().join('/') + ' a ' + intervalo.fim.split('-').reverse().join('/');
   document.getElementById('importadosHoje').innerHTML =
-    '<strong>Importados hoje · ' + rows.length + ' boletos</strong><div>Total: ' +
+    '<strong>Importados · ' + datas + ' · ' + rows.length + ' boletos</strong><div>Total: ' +
     brl(sum(rows,function(r){return r.valor;})) + '</div>' +
-    '<small>Horário de Recife. Registros antigos usam a data indicada em “Importado do e-mail”.</small><br>' +
+    '<small>Cinco dias anteriores e hoje · horário de Recife. Registros antigos usam a data indicada em “Importado do e-mail”.</small><br>' +
     '<button type="button" class="ebtn ghost" id="verImportadosHoje" aria-pressed="' + somenteImportadosHoje + '">' +
     (somenteImportadosHoje ? 'Voltar à lista' : 'Ver boletos') + '</button>';
   document.getElementById('verImportadosHoje').onclick = function(){ somenteImportadosHoje = !somenteImportadosHoje; render(); };
