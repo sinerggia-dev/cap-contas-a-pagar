@@ -4323,8 +4323,11 @@ function diaImportacaoHoje(){
   return new Intl.DateTimeFormat('sv-SE', {timeZone:'America/Recife',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 }
 function importadoHoje(r){
-  var marca = String(r.obs || '').match(/\[CAP importado em (\d{4}-\d{2}-\d{2})T/);
-  return !!marca && marca[1] === diaImportacaoHoje();
+  var obs = String(r.obs || '');
+  var marca = obs.match(/\[CAP importado em (\d{4}-\d{2}-\d{2})T/);
+  if (marca) return marca[1] === diaImportacaoHoje();
+  var anterior = obs.match(/Importado do e-mail \((\d{2})\/(\d{2})\/(\d{4})\)/i);
+  return !!anterior && (anterior[3] + '-' + anterior[2] + '-' + anterior[1]) === diaImportacaoHoje();
 }
 function importadosDoDia(){
   var vistos = new Set();
@@ -4341,7 +4344,7 @@ function renderImportadosHoje(){
   document.getElementById('importadosHoje').innerHTML =
     '<strong>Importados hoje · ' + rows.length + ' boletos</strong><div>Total: ' +
     brl(sum(rows,function(r){return r.valor;})) + '</div>' +
-    '<small>Data da importação · horário de Recife. Registros antigos sem essa data não entram na contagem.</small><br>' +
+    '<small>Horário de Recife. Registros antigos usam a data indicada em “Importado do e-mail”.</small><br>' +
     '<button type="button" class="ebtn ghost" id="verImportadosHoje" aria-pressed="' + somenteImportadosHoje + '">' +
     (somenteImportadosHoje ? 'Voltar à lista' : 'Ver boletos') + '</button>';
   document.getElementById('verImportadosHoje').onclick = function(){ somenteImportadosHoje = !somenteImportadosHoje; render(); };
