@@ -635,16 +635,12 @@
   /* O "Total por" lista 21 tipos e ficava cortado em uma linha so, enquanto sobrava
      vazio ao lado do "Total por Mes/Ano". Atravessando as duas linhas, a lista passa a
      usar altura que ja existia na tela, sem empurrar nada para baixo. */
-  /* Linhas com altura definida: sem isto a lista de 21 tipos esticava a linha de cima
-     e abria, sob o "Total por Despesa de", o mesmo vazio que se queria eliminar. */
   .bottom{display:grid;grid-template-columns:440px 1fr;gap:14px;margin-bottom:14px;
           flex:0 0 auto;align-items:stretch;}
   /* So a faixa analitica tem tres linhas. O outro .bottom da pagina e o Desempenho,
      sozinho e de largura inteira: dar a ele as regras de grade daqui foi o que o
      empurrou para a coluna 2 e abriu um vazio de 320px a esquerda. */
-  .bottom.analitico{grid-template-rows:300px auto auto;}
-  /* Atravessa as linhas E solta a altura: os 300px fixos abaixo continuam
-     valendo para o painel do meio, mas aqui eles eram justamente o corte. */
+  .bottom.analitico{grid-template-rows:auto auto auto;}
   /* `height:0` com `min-height:100%` e o truque que faz o painel PREENCHER as
      linhas sem DITAR a altura delas: com altura automatica, a lista de 21 tipos
      esticava a grade e o vazio so mudava de lugar — primeiro para baixo do "Total
@@ -665,6 +661,7 @@
      tamanho: deixar o "Total por" crescer até os 19 tipos esticava a faixa e
      abria um vazio grande ao lado. Quem passa da altura rola dentro do painel. */
   .bottom .panel{display:flex;flex-direction:column;height:300px;}
+  .bottom .panel.despesas-panel{height:auto;}
   /* Base: o painel de largura inteira ocupa as duas colunas e cresce com o conteudo.
      E o caso do Desempenho, que vive sozinho no seu proprio .bottom. */
   .bottom .panel.full{grid-column:1/-1;height:auto;}
@@ -2516,7 +2513,7 @@
     </div>
     <section class="m-lista mobile-only" id="mLista" aria-label="Lançamentos"></section>
 
-    <div class="panel">
+    <div class="panel despesas-panel">
       <!-- A busca e os tres botoes moram aqui, e nao no cabecalho da tabela: eles
            valem para a tela inteira, nao so para a lista. Perto do topo, o efeito
            deles nos totais fica visivel sem rolar. -->
