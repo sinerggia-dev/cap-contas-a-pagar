@@ -642,7 +642,8 @@
   /* So a faixa analitica tem duas linhas. O outro .bottom da pagina e o Desempenho,
      sozinho e de largura inteira: dar a ele as regras de grade daqui foi o que o
      empurrou para a coluna 2 e abriu um vazio de 320px a esquerda. */
-  .bottom.analitico{grid-template-rows:300px auto;}
+  .bottom.analitico{grid-template-rows:auto 300px auto;}
+  .bottom.analitico > #importadosHoje{grid-row:1;}
   /* Atravessa as duas linhas E solta a altura: os 300px fixos abaixo continuam
      valendo para o painel do meio, mas aqui eles eram justamente o corte. */
   /* `height:0` com `min-height:100%` e o truque que faz o painel PREENCHER as duas
@@ -656,7 +657,7 @@
      usa para animar quando vive numa linha flex. */
   .bottom.analitico > .filters-drawer,
   .bottom.analitico > .filters-drawer.open{
-    grid-row:1 / span 2;width:auto;min-width:0;margin-right:0;
+    grid-column:1;grid-row:2 / span 2;width:auto;min-width:0;margin-right:0;
     height:0;min-height:100%;
   }
   /* Fechada, quem recolhe e a COLUNA — senao sobra um vao de 440px a esquerda. */
@@ -4352,7 +4353,7 @@ function renderImportadosHoje(){
   var datas = intervalo.inicio.split('-').reverse().join('/') + ' a ' + intervalo.fim.split('-').reverse().join('/');
   document.getElementById('importadosHoje').innerHTML =
     '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;font-size:clamp(10px,2.7vw,16px)">' +
-    '<span style="font-size:inherit">Importados · ' + datas + '</span>' +
+    '<span style="font-size:inherit">' + rows.length + ' Importados · ' + datas + '</span>' +
     '<span style="white-space:nowrap">' + brl(sum(rows,function(r){return r.valor;})) + '</span>' +
     '<button type="button" class="ebtn ghost" style="white-space:nowrap;font-size:inherit;padding:8px;min-width:0" id="verImportadosHoje" aria-pressed="' + somenteImportadosHoje + '">' +
     (somenteImportadosHoje ? 'Voltar à lista' : 'Ver boletos') + '</button></div>';
