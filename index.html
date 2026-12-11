@@ -642,8 +642,7 @@
   /* So a faixa analitica tem duas linhas. O outro .bottom da pagina e o Desempenho,
      sozinho e de largura inteira: dar a ele as regras de grade daqui foi o que o
      empurrou para a coluna 2 e abriu um vazio de 320px a esquerda. */
-  .bottom.analitico{grid-template-rows:auto 300px auto;}
-  .bottom.analitico > #importadosHoje{grid-row:1;}
+  .bottom.analitico{grid-template-rows:300px auto;}
   /* Atravessa as duas linhas E solta a altura: os 300px fixos abaixo continuam
      valendo para o painel do meio, mas aqui eles eram justamente o corte. */
   /* `height:0` com `min-height:100%` e o truque que faz o painel PREENCHER as duas
@@ -657,7 +656,7 @@
      usa para animar quando vive numa linha flex. */
   .bottom.analitico > .filters-drawer,
   .bottom.analitico > .filters-drawer.open{
-    grid-column:1;grid-row:2 / span 2;width:auto;min-width:0;margin-right:0;
+    grid-column:1;grid-row:1 / span 2;width:auto;min-width:0;margin-right:0;
     height:0;min-height:100%;
   }
   /* Fechada, quem recolhe e a COLUNA — senao sobra um vao de 440px a esquerda. */
@@ -855,6 +854,13 @@
   .rank-col-item .rank-col-item-val{flex:none;font:600 14.6px var(--num);font-variant-numeric:tabular-nums;color:var(--ink);}
 
   .rank-legend{display:flex;flex-wrap:wrap;gap:8px;padding:2px 16px 14px;flex:none;}
+  .rank-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+               gap:8px;padding:2px 16px 14px;flex:none;}
+  .rank-footer .rank-legend{flex:0 1 auto;min-width:0;padding:0;}
+  #importadosDesktop{min-width:0;margin-inline-start:auto;}
+  @media (min-width:641px){#importadosMobile{display:none;}}
+  #importadosDesktop .importados-resumo{flex-wrap:wrap;}
+  @media (max-width:640px){.rank-footer{display:none;}}
     /* Deixou de ser rotulo e virou botao: precisa parecer clicavel e mostrar quando
      esta ligado. O contorno some no estado normal para nao competir com os dados. */
   .rank-legend-item{
@@ -2493,7 +2499,9 @@
 
     <!-- So no celular (Modelo F): resumo, chips de status e a lista em cartoes. -->
     <section class="m-resumo mobile-only" id="mResumo" aria-label="Resumo"></section>
-    <section id="importadosHoje" aria-label="Boletos importados nos cinco dias anteriores e hoje" style="order:-1;grid-column:1/-1;padding:2px 12px;border:1px solid var(--line);border-radius:12px;margin-top:-6px;margin-bottom:-6px"></section>
+    <div id="importadosMobile" style="order:-1;padding:2px 12px;border:1px solid var(--line);border-radius:12px;margin-top:-6px;margin-bottom:-6px">
+      <section id="importadosHoje" aria-label="Boletos importados nos cinco dias anteriores e hoje"></section>
+    </div>
     <div class="m-chips mobile-only" id="mChips" role="group" aria-label="Status"></div>
     <div class="m-ordem mobile-only" id="mOrdem">
       <span id="mOrdemQtd"></span>
@@ -2540,7 +2548,10 @@
         <span class="count" id="rankCount"></span>
       </div>
       <div class="rank-body" id="rankBody"></div>
-      <div class="rank-legend" data-legenda></div>
+      <div class="rank-footer">
+        <div class="rank-legend" data-legenda></div>
+        <div id="importadosDesktop"></div>
+      </div>
     </div>
 
     <div class="panel full">
@@ -4347,12 +4358,20 @@ function importadosDoDia(){
     vistos.add(chave); return true;
   });
 }
+var telaImportadosMobile = window.matchMedia('(max-width:640px)');
+function posicionarImportadosHoje(){
+  var destino = document.getElementById(telaImportadosMobile.matches ? 'importadosMobile' : 'importadosDesktop');
+  destino.appendChild(document.getElementById('importadosHoje'));
+}
+posicionarImportadosHoje();
+telaImportadosMobile.addEventListener('change', posicionarImportadosHoje);
+
 function renderImportadosHoje(){
   var rows = importadosDoDia();
   var intervalo = periodoImportacao();
   var datas = intervalo.inicio.split('-').reverse().join('/') + ' a ' + intervalo.fim.split('-').reverse().join('/');
   document.getElementById('importadosHoje').innerHTML =
-    '<div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:nowrap;font-size:clamp(10px,2.7vw,16px)">' +
+    '<div class="importados-resumo" style="display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:clamp(10px,2.7vw,16px)">' +
     '<span style="font-size:inherit">' + rows.length + ' Importados · ' + datas + '</span>' +
     '<span style="white-space:nowrap">' + brl(sum(rows,function(r){return r.valor;})) + '</span>' +
     '<button type="button" class="ebtn ghost" style="white-space:nowrap;font-size:inherit;padding:8px;min-width:0" id="verImportadosHoje" aria-pressed="' + somenteImportadosHoje + '">' +
