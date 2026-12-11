@@ -639,13 +639,13 @@
      e abria, sob o "Total por Despesa de", o mesmo vazio que se queria eliminar. */
   .bottom{display:grid;grid-template-columns:440px 1fr;gap:14px;margin-bottom:14px;
           flex:0 0 auto;align-items:stretch;}
-  /* So a faixa analitica tem duas linhas. O outro .bottom da pagina e o Desempenho,
+  /* So a faixa analitica tem tres linhas. O outro .bottom da pagina e o Desempenho,
      sozinho e de largura inteira: dar a ele as regras de grade daqui foi o que o
      empurrou para a coluna 2 e abriu um vazio de 320px a esquerda. */
-  .bottom.analitico{grid-template-rows:300px auto;}
-  /* Atravessa as duas linhas E solta a altura: os 300px fixos abaixo continuam
+  .bottom.analitico{grid-template-rows:300px auto auto;}
+  /* Atravessa as linhas E solta a altura: os 300px fixos abaixo continuam
      valendo para o painel do meio, mas aqui eles eram justamente o corte. */
-  /* `height:0` com `min-height:100%` e o truque que faz o painel PREENCHER as duas
+  /* `height:0` com `min-height:100%` e o truque que faz o painel PREENCHER as
      linhas sem DITAR a altura delas: com altura automatica, a lista de 21 tipos
      esticava a grade e o vazio so mudava de lugar — primeiro para baixo do "Total
      por Despesa de", depois para dentro do "Total por Mes/Ano". Zero de altura faz
@@ -656,7 +656,7 @@
      usa para animar quando vive numa linha flex. */
   .bottom.analitico > .filters-drawer,
   .bottom.analitico > .filters-drawer.open{
-    grid-column:1;grid-row:1 / span 2;width:auto;min-width:0;margin-right:0;
+    grid-column:1;grid-row:1 / span 3;width:auto;min-width:0;margin-right:0;
     height:0;min-height:100%;
   }
   /* Fechada, quem recolhe e a COLUNA — senao sobra um vao de 440px a esquerda. */
@@ -665,14 +665,10 @@
      tamanho: deixar o "Total por" crescer até os 19 tipos esticava a faixa e
      abria um vazio grande ao lado. Quem passa da altura rola dentro do painel. */
   .bottom .panel{display:flex;flex-direction:column;height:300px;}
-  /* Segunda linha da coluna da direita — a da esquerda agora é ocupada pelo
-     "Total por", que desce por ela. Cabe sem rolar, então a altura acompanha
-     o conteúdo em vez de sobrar espaço morto embaixo. */
   /* Base: o painel de largura inteira ocupa as duas colunas e cresce com o conteudo.
      E o caso do Desempenho, que vive sozinho no seu proprio .bottom. */
   .bottom .panel.full{grid-column:1/-1;height:auto;}
-  /* Na faixa analitica ele e a segunda linha da coluna da direita, porque a esquerda
-     esta ocupada pelo "Total por", que desce por ela. */
+  /* Na faixa analitica, a coluna esquerda e reservada para os filtros. */
   .bottom.analitico .panel.full{grid-column:2;}
   .bottom .panel-head{flex:none;}
   @media (max-width:760px){ .bottom{grid-template-columns:1fr;}
@@ -854,13 +850,12 @@
   .rank-col-item .rank-col-item-val{flex:none;font:600 14.6px var(--num);font-variant-numeric:tabular-nums;color:var(--ink);}
 
   .rank-legend{display:flex;flex-wrap:wrap;gap:8px;padding:2px 16px 14px;flex:none;}
-  .rank-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
-               gap:8px;padding:2px 16px 14px;flex:none;}
+  .bottom .rank-footer{grid-row:2;flex-direction:row;align-items:center;
+                       justify-content:space-between;flex-wrap:wrap;gap:8px;padding:6px 16px;}
   .rank-footer .rank-legend{flex:0 1 auto;min-width:0;padding:0;}
   #importadosDesktop{min-width:0;margin-inline-start:auto;}
   @media (min-width:641px){#importadosMobile{display:none;}}
   #importadosDesktop .importados-resumo{flex-wrap:wrap;}
-  @media (max-width:640px){.rank-footer{display:none;}}
     /* Deixou de ser rotulo e virou botao: precisa parecer clicavel e mostrar quando
      esta ligado. O contorno some no estado normal para nao competir com os dados. */
   .rank-legend-item{
@@ -2548,10 +2543,11 @@
         <span class="count" id="rankCount"></span>
       </div>
       <div class="rank-body" id="rankBody"></div>
-      <div class="rank-footer">
-        <div class="rank-legend" data-legenda></div>
-        <div id="importadosDesktop"></div>
-      </div>
+    </div>
+
+    <div class="panel full rank-footer">
+      <div class="rank-legend" data-legenda></div>
+      <div id="importadosDesktop"></div>
     </div>
 
     <div class="panel full">
