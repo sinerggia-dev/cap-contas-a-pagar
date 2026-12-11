@@ -1232,6 +1232,14 @@
   .ebtn.primary{background:var(--chart);border-color:var(--chart);color:#fff;}
   .ebtn.primary:hover{background:var(--chart-hover);}
   .ebtn.ghost{background:transparent;}
+  #verImportadosHoje[aria-pressed="false"]{
+    background:color-mix(in srgb, var(--surface) 80%, #699af0);
+    border-color:color-mix(in srgb, var(--border) 55%, #699af0);
+    color:var(--ink);font-weight:600;
+  }
+  #verImportadosHoje[aria-pressed="false"]:hover{
+    background:color-mix(in srgb, var(--surface) 68%, #699af0);
+  }
   .toast{
     position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
     background:var(--positive-dim);border:1px solid var(--positive);color:var(--positive);
