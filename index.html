@@ -4352,7 +4352,7 @@ function renderImportadosHoje(){
   var intervalo = periodoImportacao();
   var datas = intervalo.inicio.split('-').reverse().join('/') + ' a ' + intervalo.fim.split('-').reverse().join('/');
   document.getElementById('importadosHoje').innerHTML =
-    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;font-size:clamp(10px,2.7vw,16px)">' +
+    '<div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:nowrap;font-size:clamp(10px,2.7vw,16px)">' +
     '<span style="font-size:inherit">' + rows.length + ' Importados · ' + datas + '</span>' +
     '<span style="white-space:nowrap">' + brl(sum(rows,function(r){return r.valor;})) + '</span>' +
     '<button type="button" class="ebtn ghost" style="white-space:nowrap;font-size:inherit;padding:8px;min-width:0" id="verImportadosHoje" aria-pressed="' + somenteImportadosHoje + '">' +
