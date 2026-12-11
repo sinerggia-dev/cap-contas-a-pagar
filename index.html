@@ -1232,6 +1232,10 @@
   .ebtn.primary{background:var(--chart);border-color:var(--chart);color:#fff;}
   .ebtn.primary:hover{background:var(--chart-hover);}
   .ebtn.ghost{background:transparent;}
+  @media (max-width:640px){#verImportadosHoje{font-size:inherit;padding:8px;}}
+  @media (min-width:641px){
+    #verImportadosHoje{padding:4px 7px;font-size:13px;line-height:1.25;}
+  }
   #verImportadosHoje[aria-pressed="false"]{
     background:color-mix(in srgb, var(--surface) 80%, #699af0);
     border-color:color-mix(in srgb, var(--border) 55%, #699af0);
@@ -4378,7 +4382,7 @@ function renderImportadosHoje(){
     '<div class="importados-resumo" style="display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:clamp(10px,2.7vw,16px)">' +
     '<span style="font-size:inherit">' + rows.length + ' Importados · ' + datas + '</span>' +
     '<span style="white-space:nowrap">' + brl(sum(rows,function(r){return r.valor;})) + '</span>' +
-    '<button type="button" class="ebtn ghost" style="white-space:nowrap;font-size:inherit;padding:8px;min-width:0" id="verImportadosHoje" aria-pressed="' + somenteImportadosHoje + '">' +
+    '<button type="button" class="ebtn ghost" style="white-space:nowrap;min-width:0" id="verImportadosHoje" aria-pressed="' + somenteImportadosHoje + '">' +
     (somenteImportadosHoje ? 'Voltar à lista' : 'Ver boletos') + '</button></div>';
   document.getElementById('verImportadosHoje').onclick = function(){ somenteImportadosHoje = !somenteImportadosHoje; render(); };
 }
