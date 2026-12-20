@@ -773,17 +773,17 @@
 "values": [
 [
 35,
-"25/06/2026 21:15",
-"25/06/2026 21:16",
+"",
+"",
 "Natanael Silva",
 "Envio de Boleto",
-"20/12/2026",
+46386,
 "",
 "Terreno Natanael",
 "Financiamento",
-"A Vencer",
+"Pago",
 "03399.41114 15000.000198 61952.901017 6 16660000057479",
-"574,79",
+574.79,
 "",
 "https://sinerggiacombr.sharepoint.com/sites/SinergiaFinanceiro/Documentos%20Compartilhados/Aplicativos/Microsoft%20Forms/Envio%20de%20Boletos%20e%20Comprovantes/Pergunta/20.12.2026%20-%20P%C3%A1ginas%20De%20Boletos%202026%20-%20NATANA_Natanael%20Silva.pdf",
 "",
@@ -917,17 +917,17 @@
 "values": [
 [
 41,
-"25/06/2026 21:30",
-"25/06/2026 21:31",
+"",
+"",
 "Ivanilda Hozana",
 "Envio de Boleto",
-"20/12/2026",
+46386,
 "",
 "Terreno Ivanilda",
 "Financiamento",
 "A Vencer",
 "03399.41114 15000.000198 61780.101012 7 16660000057479",
-"574,79",
+574.79,
 "",
 "https://sinerggiacombr.sharepoint.com/sites/SinergiaFinanceiro/Documentos%20Compartilhados/Aplicativos/Microsoft%20Forms/Envio%20de%20Boletos%20e%20Comprovantes/Pergunta/20.12.2026%20-%20Terreno%20Bezerros%20IvanildaP%C3%A1ginas_Natanael%20Silva.pdf",
 "",
@@ -11877,6 +11877,630 @@
 "",
 "",
 "Importado do e-mail (19/12/2026)\n[CAP importado em 2026-12-19T12:34:24-03:00]"
+]
+]
+},
+{
+"index": 495,
+"values": [
+[
+527,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46417,
+"",
+"Terreno Ivanilda",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 496,
+"values": [
+[
+528,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46446,
+"",
+"Terreno Ivanilda",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 497,
+"values": [
+[
+529,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46476,
+"",
+"Terreno Ivanilda",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 498,
+"values": [
+[
+530,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46507,
+"",
+"Terreno Ivanilda",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 499,
+"values": [
+[
+531,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46537,
+"",
+"Terreno Ivanilda",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 500,
+"values": [
+[
+532,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46568,
+"",
+"Terreno Ivanilda",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 501,
+"values": [
+[
+533,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46598,
+"",
+"Terreno Ivanilda",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 502,
+"values": [
+[
+534,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46629,
+"",
+"Terreno Ivanilda",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 503,
+"values": [
+[
+535,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46660,
+"",
+"Terreno Ivanilda",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 504,
+"values": [
+[
+536,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46690,
+"",
+"Terreno Ivanilda",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 505,
+"values": [
+[
+537,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46721,
+"",
+"Terreno Ivanilda",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 506,
+"values": [
+[
+538,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46751,
+"",
+"Terreno Ivanilda",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 507,
+"values": [
+[
+539,
+"",
+"",
+"Ivanilda Hozana",
+"Envio de Boleto",
+46782,
+"",
+"Terreno Ivanilda",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 508,
+"values": [
+[
+540,
+"",
+"",
+"Natanael Silva",
+"Envio de Boleto",
+46417,
+"",
+"Terreno Natanael",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 509,
+"values": [
+[
+541,
+"",
+"",
+"Natanael Silva",
+"Envio de Boleto",
+46446,
+"",
+"Terreno Natanael",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 510,
+"values": [
+[
+542,
+"",
+"",
+"Natanael Silva",
+"Envio de Boleto",
+46476,
+"",
+"Terreno Natanael",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 511,
+"values": [
+[
+543,
+"",
+"",
+"Natanael Silva",
+"Envio de Boleto",
+46507,
+"",
+"Terreno Natanael",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 512,
+"values": [
+[
+544,
+"",
+"",
+"Natanael Silva",
+"Envio de Boleto",
+46537,
+"",
+"Terreno Natanael",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 513,
+"values": [
+[
+545,
+"",
+"",
+"Natanael Silva",
+"Envio de Boleto",
+46568,
+"",
+"Terreno Natanael",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 514,
+"values": [
+[
+546,
+"",
+"",
+"Natanael Silva",
+"Envio de Boleto",
+46598,
+"",
+"Terreno Natanael",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 515,
+"values": [
+[
+547,
+"",
+"",
+"Natanael Silva",
+"Envio de Boleto",
+46629,
+"",
+"Terreno Natanael",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 516,
+"values": [
+[
+548,
+"",
+"",
+"Natanael Silva",
+"Envio de Boleto",
+46660,
+"",
+"Terreno Natanael",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 517,
+"values": [
+[
+549,
+"",
+"",
+"Natanael Silva",
+"Envio de Boleto",
+46690,
+"",
+"Terreno Natanael",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 518,
+"values": [
+[
+550,
+"",
+"",
+"Natanael Silva",
+"Envio de Boleto",
+46721,
+"",
+"Terreno Natanael",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 519,
+"values": [
+[
+551,
+"",
+"",
+"Natanael Silva",
+"Envio de Boleto",
+46751,
+"",
+"Terreno Natanael",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"index": 520,
+"values": [
+[
+552,
+"",
+"",
+"Natanael Silva",
+"Envio de Boleto",
+46782,
+"",
+"Terreno Natanael",
+"Financiamento",
+"A Vencer",
+"",
+574.79,
+"",
+"",
+"",
+"",
+""
 ]
 ]
 }
